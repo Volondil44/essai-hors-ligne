@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Essai hors connexion</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Essai">
+<meta name="theme-color" content="#1f4f8f">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Essai hors connexion</h1>
+<p class="avertissement">Page d'essai : ne saisissez aucune donnée réelle.</p>
+
+<section>
+<h2>État</h2>
+<table>
+<tbody>
+<tr><th scope="row">Version de la page</th><td id="etat-version">v1</td></tr>
+<tr><th scope="row">Adresse sécurisée (HTTPS)</th><td id="etat-https">…</td></tr>
+<tr><th scope="row">Mode application (écran d'accueil)</th><td id="etat-standalone">…</td></tr>
+<tr><th scope="row">Service worker actif</th><td id="etat-sw">…</td></tr>
+<tr><th scope="row">Fichiers en cache</th><td id="etat-cache">…</td></tr>
+<tr><th scope="row">Connexion</th><td id="etat-connexion">…</td></tr>
+<tr><th scope="row">Stockage persistant</th><td id="etat-persistant">…</td></tr>
+<tr><th scope="row">Espace utilisé</th><td id="etat-espace">…</td></tr>
+<tr><th scope="row">Lecteur de codes-barres natif</th><td id="etat-barcode">…</td></tr>
+<tr><th scope="row">Caméra</th><td id="etat-camera">…</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Données locales</h2>
+<p>Nombre d'ouvertures : <span id="nb-ouvertures">…</span></p>
+<p>Première ouverture : <span id="premiere">…</span></p>
+<p>Dernière ouverture avant celle-ci : <span id="derniere">…</span></p>
+<p>Les 5 dernières entrées :</p>
+<ul id="liste-entrees"></ul>
+<p>Nombre de notes : <span id="nb-notes">…</span></p>
+<div class="boutons">
+<button type="button" id="btn-note">Écrire une note fictive</button>
+<button type="button" id="btn-effacer">Effacer les données de l'essai</button>
+</div>
+<p class="message" id="msg-donnees" role="status"></p>
+</section>
+
+<section>
+<h2>Stockage</h2>
+<div class="boutons">
+<button type="button" id="btn-persist">Demander le stockage persistant</button>
+</div>
+<p class="message" id="msg-stockage" role="status"></p>
+</section>
+
+<section>
+<h2>Caméra</h2>
+<div class="boutons">
+<button type="button" id="btn-cam-ouvrir">Ouvrir la caméra arrière</button>
+<button type="button" id="btn-cam-arreter">Arrêter la caméra</button>
+</div>
+<p>Caméra : <span id="cam-statut">inactive</span></p>
+<p>Nom de la caméra : <span id="cam-nom">—</span></p>
+<p class="message" id="msg-camera" role="status"></p>
+<video id="video" playsinline muted autoplay></video>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
